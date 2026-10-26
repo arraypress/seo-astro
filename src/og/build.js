@@ -183,7 +183,10 @@ export async function buildOgImages(pages, og, { root, projectRoot, cacheDir, ba
   for (const [file, card] of jobs) {
     const { artwork, problem } = await resolveArtwork(card.artwork, { root, base });
     if (problem) logger.warn(`${file}: ${problem}; rendered without it.`);
-    const input = { ...card, artwork };
+    // A card's own wordmark (a page in another language, say) replaces the
+    // site's in the footer; it's an option to the renderer, not part of the input.
+    const { wordmark, ...content } = card;
+    const input = { ...content, artwork };
 
     const target = join(root, file);
     await mkdir(dirname(target), { recursive: true });
@@ -207,7 +210,7 @@ export async function buildOgImages(pages, og, { root, projectRoot, cacheDir, ba
       logger.warn(`${file}: ${message}`);
     };
     try {
-      png = await renderOgImage(input, { ...options, onWarning });
+      png = await renderOgImage(input, { ...options, ...(wordmark ? { wordmark } : {}), onWarning });
     } catch (error) {
       throw new Error(`seo(): the OG card ${file} failed to render: ${error.message}`, { cause: error });
     }

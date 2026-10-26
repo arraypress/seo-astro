@@ -87,6 +87,15 @@ describe('buildOgImages', () => {
 		expect(readdirSync(cacheDir)).toHaveLength(1);
 	});
 
+	it("draws a card's own wordmark in place of the site's, as a separate card", async () => {
+		page('index.html', 'og/index.png', { title: 'Home' });
+		await run({ wordmark: 'Tatiana Sherlock' });
+		const siteWide = readFileSync(join(root, 'og/index.png'));
+		page('index.html', 'og/index.png', { title: 'Home', wordmark: 'Tanya' });
+		expect((await run({ wordmark: 'Tatiana Sherlock' })).result.rendered).toBe(1);
+		expect(readFileSync(join(root, 'og/index.png')).equals(siteWide)).toBe(false);
+	});
+
 	it('renders without a cache when it is off', async () => {
 		page('index.html', 'og/index.png', { title: 'Home' });
 		await run({ cache: false });

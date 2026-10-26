@@ -71,6 +71,11 @@ describe('pageHead — generated cards', () => {
 		expect(takeMarkers(html).cards[0].card.title).toBe('Docs');
 	});
 
+	it("carries a page's own wordmark to the card, and takes it off the headline", () => {
+		const html = head({ title: 'Главная — Татьяна Шерлок', og: { wordmark: 'Татьяна Шерлок' } }, { og: { ...OG, wordmark: 'Tatiana Sherlock' } });
+		expect(takeMarkers(html).cards[0].card).toEqual({ title: 'Главная', wordmark: 'Татьяна Шерлок' });
+	});
+
 	it("keeps an og.title as it is, site name and all", () => {
 		const html = head({ title: 'Hello — Example', og: { title: 'Hello — Example' } }, { og: OG, defaults: { siteName: 'Example' } });
 		expect(takeMarkers(html).cards[0].card.title).toBe('Hello — Example');

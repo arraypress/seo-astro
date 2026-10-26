@@ -75,7 +75,7 @@ export function cardUrl(page, options = {}, site) {
  *
  * @param {string} file - The card's file, relative to the build output.
  * @param {Object} card - What the card says: `title`, `subtitle`, `eyebrow`,
- *   `chips`, `artwork`.
+ *   `chips`, `artwork`, `wordmark`.
  * @returns {string} A JSON `<script>` block.
  */
 export function ogMarker(file, card) {

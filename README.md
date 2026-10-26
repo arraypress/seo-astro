@@ -127,6 +127,7 @@ A page changes what its card says with `og`, or opts out with `og={false}`:
 | `eyebrow` | `og.eyebrow` from the config |
 | `chips` | — |
 | `artwork` | — a site path (`/img/x.png`, read from the build), an https URL or a `data:` URI; PNG, JPEG, GIF or SVG, and WebP or AVIF with `sharp` (below) |
+| `wordmark` | `og.wordmark` from the config — set it where a page writes the brand differently, e.g. `'Татьяна Шерлок'` on a site's Russian pages |
 
 **The headline drops the site's name.** A title says "Pricing — Acme" for
 the tab and the results page, but the card shows Acme in its footer already.

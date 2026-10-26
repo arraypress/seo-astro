@@ -5,6 +5,17 @@ All notable changes to `@arraypress/seo-astro` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] — 2026-10-26
+
+### Added
+
+- **A card's own wordmark.** `<SEO og={{ wordmark: '…' }}>` sets the footer
+  text for that page's card in place of `seo({ og: { wordmark } })`, so a
+  multilingual site can name itself in each page's language and script —
+  "Татьяна Шерлок" on the Russian pages, "Tatiana Sherlock" on the English.
+  The headline drops it as it drops the site-wide wordmark, and it's part of
+  the card's cache key.
+
 ## [3.0.0] — Unreleased
 
 One integration for everything a site needs to be found. `seo()` takes over

@@ -14,6 +14,12 @@ export interface OgCard {
    * build are converted when `sharp` is installed.
    */
   artwork?: string;
+  /**
+   * Footer text for this card, in place of `og.wordmark` from the config: the
+   * brand as a page in another language or script writes it. Also taken off
+   * the headline, as the site's wordmark is.
+   */
+  wordmark?: string;
 }
 
 /** The attribute that marks the block, and carries the card's file path. */

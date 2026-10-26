@@ -79,11 +79,12 @@ export function pageHead(props = {}, { config = {}, url, site }) {
     options.image = absUrl(options.image, site, url);
   } else if (config.og && card !== false) {
     const content = {
-      title: card?.title ?? cardTitle(options.title, { ...options, wordmark: config.og.wordmark }),
+      title: card?.title ?? cardTitle(options.title, { ...options, wordmark: card?.wordmark ?? config.og.wordmark }),
       subtitle: card?.subtitle ?? options.description,
       eyebrow: card?.eyebrow ?? config.og.eyebrow,
       chips: card?.chips,
       artwork: card?.artwork,
+      wordmark: card?.wordmark,
     };
     // Satori needs a title; a page without one gets no card rather than a blank one.
     if (content.title) {
