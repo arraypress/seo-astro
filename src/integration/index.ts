@@ -25,11 +25,11 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration, AstroIntegrationLogger } from 'astro';
-import { mergeScans, scanHtml } from '@arraypress/security-headers/scan';
-import { writeHeadersFile } from '@arraypress/security-headers/write';
 import { reportAudit } from '../audit/report';
 import type { SeoAuditOptions } from '../audit/report';
 import type { HeadConfig } from '../head/page.js';
+import { mergeScans, scanHtml } from '../headers/scan.js';
+import { writeHeadersFile } from '../headers/write.js';
 import { writeLlms } from '../llms/write.js';
 import { cardBrand } from '../og/brand.js';
 import { buildOgImages, loadRenderer } from '../og/build.js';

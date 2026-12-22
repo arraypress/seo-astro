@@ -1,6 +1,6 @@
 {
   "name": "@arraypress/seo-astro",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "SEO for Astro in one integration: seo() feeds the <SEO> component, renders an Open Graph card for every page at build, writes llms.txt and a _headers file with a hash-based CSP, and audits the built site. Title, canonical, Open Graph, Twitter, robots, hreflang and connected JSON-LD.",
   "type": "module",
   "files": [
@@ -76,7 +76,6 @@
   },
   "dependencies": {
     "@arraypress/jsonld": "^1.5.1",
-    "@arraypress/security-headers": "^3.0.0",
     "@arraypress/url": "^1.0.0"
   },
   "peerDependencies": {

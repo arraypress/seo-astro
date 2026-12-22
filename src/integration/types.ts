@@ -1,7 +1,7 @@
 /**
  * @module @arraypress/seo-astro/integration/types
  */
-import type { BuildHeadersConfig } from '@arraypress/security-headers/write';
+import type { BuildHeadersConfig } from '../headers/write.js';
 import type { SeoAuditOptions } from '../audit/report';
 import type { BuildHeadOptions } from '../core.js';
 import type { BuildOptions } from '../llms/core.js';
@@ -68,7 +68,7 @@ export interface OgOptions {
 	height?: number;
 }
 
-/** Security headers settings: `@arraypress/security-headers`' config, plus where to write. */
+/** Security headers settings: the headers config, plus where to write. */
 export interface HeadersOptions extends BuildHeadersConfig {
 	/** Path pattern the headers apply to. @default '/*' */
 	path?: string;

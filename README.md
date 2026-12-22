@@ -271,8 +271,7 @@ config as well, there'd be two sources for one file, and the build stops.
 ### `headers`
 
 Writes `_headers` for Cloudflare (Pages, and Workers static assets) and
-Netlify, with [`@arraypress/security-headers`](https://www.npmjs.com/package/@arraypress/security-headers).
-The CSP is `'auto'`: every inline script and style in the build is hashed, and
+Netlify. The CSP is `'auto'`: every inline script and style in the build is hashed, and
 every third-party origin the pages load from is allowed, so `script-src` needs
 no `'unsafe-inline'`. One policy covers the whole site, so it works with
 `<ClientRouter />`. The build warns about what a hash policy can't allow
@@ -297,14 +296,46 @@ seo({
 })
 ```
 
-Everything `@arraypress/security-headers` takes is accepted, plus `path`
-(default `'/*'`) and `filename` (default `'_headers'`). `csp: false` leaves
-the policy to something else, Astro's `security.csp` say. A `_headers` in
-`public/` is kept and appended to. Its README covers `data-csp`, for hosts or
-schemes (`media-src blob:`) a component only loads at runtime, and what to do
-about libraries that inject styles. Each tag is read whole, so a code sample
-quoted in an attribute (`data-code="<script>…"`) adds no hash and no handler
-warning.
+| Option | Default | Notes |
+|---|---|---|
+| `csp` | `'auto'` | `'auto'`, `{ auto: true, … }`, a policy of your own (camelCase directives: `scriptSrc`, `connectSrc`, …), or `false`. |
+| `cspReportOnly` | `false` | The same forms, sent as `Content-Security-Policy-Report-Only` to trial before enforcing. |
+| `hsts` | `true` | `{ maxAge, includeSubDomains, preload }`, `true` for a year on this host, or `false`. |
+| `xContentTypeOptions` | `true` | `nosniff`. |
+| `xFrameOptions` | `'SAMEORIGIN'` | `'DENY'`, `'SAMEORIGIN'` or `false`. |
+| `referrerPolicy` | `'strict-origin-when-cross-origin'` | Any policy, or `false`. |
+| `permissionsPolicy` | `'camera=(), microphone=(), geolocation=()'` | Any policy, or `false`. A site that records from the mic needs `microphone=(self)`. |
+| `crossOriginOpenerPolicy` | `'same-origin'` | `'same-origin-allow-popups'` for OAuth popups. |
+| `crossOriginEmbedderPolicy` | `false` | With CORP, only for `SharedArrayBuffer` or wasm threads. |
+| `crossOriginResourcePolicy` | `false` | `'same-origin'`, `'same-site'` or `'cross-origin'`. |
+| `permittedCrossDomainPolicies` | `'none'` | `X-Permitted-Cross-Domain-Policies`. |
+| `originAgentCluster` | `false` | `Origin-Agent-Cluster: ?1`. |
+| `reportingEndpoints` | `null` | `{ csp: 'https://…' }` → `Reporting-Endpoints`. |
+| `path` | `'/*'` | The rule the headers apply to. |
+| `filename` | `'_headers'` | The file written. |
+
+`csp: false` leaves the policy to something else, Astro's `security.csp` say.
+A `_headers` in `public/` is kept and appended to. Each tag is read whole, so a
+code sample quoted in an attribute (`data-code="<script>…"`) adds no hash and
+no handler warning.
+
+The scan reads HTML, so it can't see a host a script reaches after the page
+loads (a player that sets its iframe `src` on click, a `fetch` to an API). The
+component declares it on its own element, and only pages that render it widen
+the policy:
+
+```html
+<section data-csp="frame-src https://www.youtube-nocookie.com">…</section>
+<div data-csp="media-src blob:">…</div>
+```
+
+Values are `https://` origins (a leading `*.` is allowed) or the schemes
+`https:`, `wss:`, `blob:`, `data:` and `mediastream:`; `blob:` and `data:` are
+refused in `script-src`. Anything else is ignored, and the build lists it.
+
+Anything that injects `<style>` elements at runtime is blocked: ApexCharts
+needs `chart: { injectStyleSheet: false }` and its CSS imported. WebAssembly
+(Pagefind's search) needs `'wasm-unsafe-eval'` in `scriptSrc`.
 
 Vercel doesn't read `_headers`; turn this off there.
 
