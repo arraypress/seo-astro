@@ -13,7 +13,7 @@
  * @module @arraypress/seo-astro/og/marker
  */
 
-import { absUrl } from '@arraypress/site-url';
+import { absUrl } from '@arraypress/url';
 import { escapeHtml, ldJson } from '../core.js';
 
 /** The attribute that marks the block, and carries the card's file path. */

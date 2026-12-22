@@ -9,7 +9,7 @@
  */
 
 import { buildGraph } from '@arraypress/jsonld';
-import { absUrl } from '@arraypress/site-url';
+import { absUrl } from '@arraypress/url';
 import { buildHead, canonicalize } from '../core.js';
 import { cardUrl, ogFile, ogMarker } from '../og/marker.js';
 import { cardTitle } from '../og/title.js';
