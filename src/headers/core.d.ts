@@ -9,7 +9,7 @@
  * Turnstile's CDN added to script-src, supply the full list:
  * `scriptSrc: ["'self'", 'https://challenges.cloudflare.com']`.
  *
- * Pass `csp: false` on the middleware config to skip CSP entirely.
+ * Pass `headers: { csp: false }` to `seo()` to skip CSP entirely.
  */
 export interface CSPConfig {
   /** `default-src` — fallback for anything else. Default: `["'self'"]`. */
