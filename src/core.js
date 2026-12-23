@@ -261,6 +261,43 @@ export function injectHead(html, headHtml) {
 }
 
 /**
+ * The crawlers that gather pages to train AI models. Turning them away keeps
+ * a site out of future models without hiding it from anyone's answers.
+ *
+ * @type {readonly string[]}
+ */
+export const AI_TRAINING_BOTS = Object.freeze([
+  'GPTBot',
+  'ClaudeBot',
+  'anthropic-ai',
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot',
+  'Meta-ExternalAgent',
+  'Bytespider',
+  'cohere-training-data-crawler',
+]);
+
+/**
+ * The crawlers and fetchers behind AI answers and assistants: the ones that
+ * find a page for a question, and the ones that open it when a person asks
+ * an assistant to (read it, compare it, buy from it). Turning them away
+ * hides the site from those answers, and stops an assistant shopping there.
+ *
+ * @type {readonly string[]}
+ */
+export const AI_SEARCH_BOTS = Object.freeze([
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'DuckAssistBot',
+  'MistralAI-User',
+]);
+
+/**
  * Generate a `robots.txt` file content string.
  *
  * @param {Object} [options={}] - Robots.txt configuration.
@@ -269,6 +306,9 @@ export function injectHead(html, headHtml) {
  * @param {string[]} [options.disallow=[]] - Paths to disallow (e.g. `['/admin', '/api']`).
  * @param {number} [options.crawlDelay] - Crawl delay in seconds.
  * @param {string[]} [options.customRules=[]] - Additional raw lines to include.
+ * @param {{training?: boolean, search?: boolean}} [options.ai] - Whether AI crawlers may come: `training: false`
+ *   turns away the ones that train models ({@link AI_TRAINING_BOTS}), `search: false` the ones behind AI answers and
+ *   assistants ({@link AI_SEARCH_BOTS}). Left out, they follow the rules above like any other crawler.
  * @returns {string} The complete robots.txt content, newline-terminated.
  *
  * @example
@@ -281,14 +321,22 @@ export function injectHead(html, headHtml) {
  * @example
  * const txt = robotsTxt({ allow: ['/'], crawlDelay: 10 });
  * // => "User-agent: *\nAllow: /\nCrawl-delay: 10\n"
+ *
+ * @example
+ * // Found by AI answers and shopping assistants, but not trained on.
+ * const txt = robotsTxt({ allow: ['/'], ai: { training: false } });
  */
 export function robotsTxt(options = {}) {
-  const { sitemapUrl, allow = [], disallow = [], crawlDelay, customRules = [] } = options;
+  const { sitemapUrl, allow = [], disallow = [], crawlDelay, customRules = [], ai = {} } = options;
   const lines = ['User-agent: *'];
   for (const path of allow) lines.push(`Allow: ${path}`);
   for (const path of disallow) lines.push(`Disallow: ${path}`);
   if (crawlDelay) lines.push(`Crawl-delay: ${crawlDelay}`);
   for (const rule of customRules) lines.push(rule);
+  // A crawler named in a group of its own skips the `*` group, so these only
+  // ever turn bots away: allowed, they stay under the rules above.
+  const away = [...(ai.training === false ? AI_TRAINING_BOTS : []), ...(ai.search === false ? AI_SEARCH_BOTS : [])];
+  if (away.length) lines.push('', ...away.map((bot) => `User-agent: ${bot}`), 'Disallow: /');
   if (sitemapUrl) lines.push('', `Sitemap: ${sitemapUrl}`);
   return lines.join('\n') + '\n';
 }

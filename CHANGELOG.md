@@ -5,6 +5,17 @@ All notable changes to `@arraypress/seo-astro` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] — Unreleased
+
+### Added
+
+- `robotsTxt({ ai: { training, search } })`: `training: false` turns away the
+  crawlers that train AI models, `search: false` the ones behind AI answers
+  and assistants (which also stops an assistant shopping on the site). The
+  lists are exported as `AI_TRAINING_BOTS` and `AI_SEARCH_BOTS`.
+- `@arraypress/jsonld` 1.6 through `/jsonld`: sale prices (`listPrice`), an
+  offer per option (`offers`), `seller` and `returnPolicy` on products.
+
 ## [3.2.0] — 2026-12-22
 
 ### Changed

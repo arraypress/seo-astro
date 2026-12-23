@@ -32,5 +32,15 @@ export default SEO;
  * occasionally for `buildHead()` directly (a Response built outside a
  * component, say).
  */
-export { buildHead, injectHead, robotsTxt, canonicalize, escapeHtml, breadcrumbList, ldJson } from './core.js';
+export {
+	buildHead,
+	injectHead,
+	robotsTxt,
+	AI_TRAINING_BOTS,
+	AI_SEARCH_BOTS,
+	canonicalize,
+	escapeHtml,
+	breadcrumbList,
+	ldJson,
+} from './core.js';
 export type { BuildHeadOptions, RobotsTxtOptions, BreadcrumbItem } from './core.js';

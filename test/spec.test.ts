@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildHead, robotsTxt } from '../src/core.js';
+import { AI_SEARCH_BOTS, AI_TRAINING_BOTS, buildHead, robotsTxt } from '../src/core.js';
 
 /**
  * Conformance to the specifications this package claims to implement.
@@ -154,6 +154,17 @@ describe('robots.txt (RFC 9309)', () => {
 		expect(txt).toContain('Allow: /');
 		expect(txt).toContain('Disallow: /admin');
 		expect(txt).toContain('Crawl-delay: 10');
+	});
+
+	it('turns AI crawlers away only when told to', () => {
+		expect(robotsTxt({ allow: ['/'] })).not.toContain('GPTBot');
+		const training = robotsTxt({ allow: ['/'], ai: { training: false, search: true } });
+		expect(training).toContain('User-agent: GPTBot\n');
+		expect(training).not.toContain('OAI-SearchBot');
+		expect(training.trimEnd().endsWith('Disallow: /')).toBe(true);
+		const both = robotsTxt({ ai: { training: false, search: false }, sitemapUrl: 'https://x.test/s.xml' });
+		for (const bot of [...AI_TRAINING_BOTS, ...AI_SEARCH_BOTS]) expect(both).toContain(`User-agent: ${bot}\n`);
+		expect(both.trimEnd().endsWith('Sitemap: https://x.test/s.xml')).toBe(true);
 	});
 
 	it('puts Sitemap on its own line, absolute, after a blank line', () => {

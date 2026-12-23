@@ -59,7 +59,19 @@ export interface RobotsTxtOptions {
   disallow?: string[];
   crawlDelay?: number;
   customRules?: string[];
+  /**
+   * Whether AI crawlers may come. `training: false` turns away the ones that
+   * train models, `search: false` the ones behind AI answers and assistants
+   * (which also stops an assistant shopping on the site). Left out, they
+   * follow the rules above like any other crawler.
+   */
+  ai?: { training?: boolean; search?: boolean };
 }
+
+/** The crawlers that gather pages to train AI models. */
+export const AI_TRAINING_BOTS: readonly string[];
+/** The crawlers and fetchers behind AI answers and assistants. */
+export const AI_SEARCH_BOTS: readonly string[];
 
 /** Generate robots.txt content. */
 export function robotsTxt(options?: RobotsTxtOptions): string;

@@ -532,6 +532,12 @@ export const GET = ({ site }) =>
   new Response(robotsTxt({ allow: ['/'], sitemapUrl: new URL('sitemap-index.xml', site).href }));
 ```
 
+**AI crawlers** follow those rules like any other unless you say otherwise. `ai: { training: false }` keeps the site out of future AI models while leaving it in AI answers; `ai: { search: false }` hides it from AI answers too, and stops assistants (ChatGPT, Claude, Perplexity) opening its pages for someone, which a shop wants open so they can shop there. The names are in `AI_TRAINING_BOTS` and `AI_SEARCH_BOTS`.
+
+```ts
+robotsTxt({ allow: ['/'], ai: { training: false }, sitemapUrl: new URL('sitemap-index.xml', site).href });
+```
+
 ## Upgrading from 2.x
 
 - Add `seo()` to `astro.config`. `<SEO />` reads its settings from it and
